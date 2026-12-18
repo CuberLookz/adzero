@@ -32,11 +32,7 @@ header{
   border-bottom:1px solid var(--border);
   background:#0d0b15;
 }
-.logo{
-  font-size:24px;
-  font-weight:800;
-  letter-spacing:-1px;
-}
+.logo{font-size:24px;font-weight:800;letter-spacing:-1px}
 .logo span{color:var(--purple)}
 .version{
   font-size:11px;
@@ -45,11 +41,7 @@ header{
   padding:7px 11px;
   border-radius:20px;
 }
-main{
-  max-width:1050px;
-  margin:48px auto;
-  padding:0 18px;
-}
+main{max-width:1050px;margin:48px auto;padding:0 18px}
 .hero{text-align:center;margin-bottom:35px}
 .eyebrow{
   color:var(--purple);
@@ -57,10 +49,7 @@ main{
   letter-spacing:3px;
   font-weight:bold;
 }
-h1{
-  font-size:clamp(34px,7vw,55px);
-  margin:17px 0 10px;
-}
+h1{font-size:clamp(34px,7vw,55px);margin:17px 0 10px}
 h1 span{color:var(--purple)}
 .subtitle{color:var(--muted);line-height:1.7}
 .input-card,.player-card,.history-card{
@@ -76,11 +65,7 @@ h1 span{color:var(--purple)}
   letter-spacing:1.5px;
   font-weight:bold;
 }
-.input-row{
-  display:flex;
-  gap:10px;
-  margin-top:12px;
-}
+.input-row{display:flex;gap:10px;margin-top:12px}
 input{
   flex:1;
   min-width:0;
@@ -107,20 +92,9 @@ button:hover{filter:brightness(1.15)}
   background:#29243a;
   border:1px solid #39304f;
 }
-.status{
-  font-size:12px;
-  color:var(--muted);
-  margin-top:12px;
-  min-height:16px;
-}
+.status{font-size:12px;color:var(--muted);margin-top:12px;min-height:16px}
 .player-card{display:none}
-.player-top{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  margin-bottom:15px;
-  font-size:13px;
-}
+.player-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px;font-size:13px}
 .engine{color:#b9a8ff;font-size:11px}
 .screen{
   width:100%;
@@ -128,7 +102,6 @@ button:hover{filter:brightness(1.15)}
   background:#05040a;
   border-radius:12px;
   overflow:hidden;
-  position:relative;
 }
 .screen iframe,.screen video{
   width:100%;
@@ -146,31 +119,15 @@ button:hover{filter:brightness(1.15)}
   color:var(--muted);
   font-size:12px;
 }
-.player-actions{
-  display:flex;
-  gap:9px;
-  margin-top:15px;
-}
+.player-actions{display:flex;gap:9px;margin-top:15px}
 .player-actions button{flex:1}
-.features{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:13px;
-  margin-top:28px;
-}
-.feature{
-  background:var(--panel);
-  border:1px solid var(--border);
-  border-radius:13px;
-  padding:19px;
-}
+.share-row{display:flex;gap:10px;margin-top:15px}
+.share-row input{font-size:12px}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:28px}
+.feature{background:var(--panel);border:1px solid var(--border);border-radius:13px;padding:19px}
 .feature-icon{font-size:23px}
 .feature h3{font-size:14px}
-.feature p{
-  font-size:12px;
-  color:var(--muted);
-  line-height:1.6;
-}
+.feature p{font-size:12px;color:var(--muted);line-height:1.6}
 .history-card h3{font-size:15px}
 .history-item{
   padding:12px 0;
@@ -179,23 +136,14 @@ button:hover{filter:brightness(1.15)}
   color:var(--muted);
   overflow-wrap:anywhere;
 }
-.history-item button{
-  float:right;
-  padding:6px 10px;
-  font-size:11px;
-}
-footer{
-  text-align:center;
-  padding:35px 15px;
-  color:var(--muted);
-  font-size:11px;
-}
+.history-item button{float:right;padding:6px 10px;font-size:11px}
+footer{text-align:center;padding:35px 15px;color:var(--muted);font-size:11px}
 @media(max-width:600px){
   header{padding:0 16px}
   .logo{font-size:20px}
   main{margin:32px auto}
-  .input-row{flex-direction:column}
-  .input-row button{width:100%}
+  .input-row,.share-row{flex-direction:column}
+  .input-row button,.share-row button{width:100%}
   .features{grid-template-columns:1fr}
   .player-actions{flex-direction:column}
 }
@@ -203,34 +151,25 @@ footer{
 </head>
 
 <body>
-
 <header>
   <div class="logo">Ad<span>Zero</span></div>
-  <div class="version">VERSION 2.0</div>
+  <div class="version">VERSION 2.1</div>
 </header>
 
 <main>
-
 <section class="hero">
   <div class="eyebrow">PREMIUM VIDEO EXPERIENCE</div>
   <h1>Play Without <span>Limits.</span></h1>
-  <p class="subtitle">
-    One player. Multiple video formats.
-    Your video space, redesigned.
-  </p>
+  <p class="subtitle">One player. Multiple video formats. Your video space, redesigned.</p>
 </section>
 
 <section class="input-card">
   <div class="input-label">PASTE YOUR VIDEO LINK</div>
   <div class="input-row">
-    <input id="videoURL"
-      type="url"
-      placeholder="YouTube or direct MP4/WebM URL">
+    <input id="videoURL" type="text" placeholder="YouTube or direct MP4/WebM URL">
     <button onclick="loadVideo()">▶ Play Video</button>
   </div>
-  <div class="status" id="status">
-    Supports YouTube links and direct MP4/WebM URLs.
-  </div>
+  <div class="status" id="status">Supports YouTube links and direct MP4/WebM URLs.</div>
 </section>
 
 <section class="player-card" id="playerCard">
@@ -238,19 +177,19 @@ footer{
     <strong>NOW PLAYING</strong>
     <span class="engine" id="engine">PLAYER READY</span>
   </div>
-
-  <div class="screen" id="screen">
-  </div>
-
+  <div class="screen" id="screen"></div>
   <div class="player-bottom">
     <span id="videoType">Video player</span>
     <span>AdZero V2</span>
   </div>
-
   <div class="player-actions">
     <button class="secondary" onclick="reloadVideo()">↻ Reload</button>
     <button class="secondary" onclick="fullscreenVideo()">⛶ Fullscreen</button>
     <button class="secondary" onclick="closeVideo()">✕ Close</button>
+  </div>
+  <div class="share-row">
+    <input id="shareURL" readonly placeholder="Your short AdZero link">
+    <button onclick="copyShareURL()">Copy Link</button>
   </div>
 </section>
 
@@ -274,213 +213,193 @@ footer{
 
 <section class="history-card">
   <h3>Recently Played</h3>
-  <div id="history">
-    <div class="history-item">No videos played yet.</div>
-  </div>
+  <div id="history">No videos played yet.</div>
 </section>
-
 </main>
 
-<footer>
-  AdZero V2 · Premium Video Player
-</footer>
+<footer>AdZero V2 · Premium Video Player</footer>
 
 <script>
-let currentURL = "";
-let currentType = "";
+let currentURL="";
+let currentType="";
 
-const input = document.getElementById("videoURL");
-const screen = document.getElementById("screen");
-const playerCard = document.getElementById("playerCard");
-const statusText = document.getElementById("status");
+const input=document.getElementById("videoURL");
+const screen=document.getElementById("screen");
+const playerCard=document.getElementById("playerCard");
+const statusText=document.getElementById("status");
 
-function getYouTubeID(value) {
-  try {
-    const url = new URL(value);
-    const host = url.hostname.toLowerCase();
-    let id = "";
+function getYouTubeID(value){
+  try{
+    const url=new URL(value);
+    const host=url.hostname.toLowerCase();
+    let id="";
 
-    if(host === "youtu.be") {
-      id = url.pathname.split("/").filter(Boolean)[0] || "";
-    }
-    else if(
-      host === "youtube.com" ||
+    if(host==="youtu.be"){
+      id=url.pathname.split("/").filter(Boolean)[0]||"";
+    }else if(
+      host==="youtube.com"||
       host.endsWith(".youtube.com")
-    ) {
-      id = url.searchParams.get("v") || "";
-
-      if(!id) {
-        const parts = url.pathname.split("/").filter(Boolean);
-        if(["embed","shorts","live"].includes(parts[0])) {
-          id = parts[1] || "";
+    ){
+      id=url.searchParams.get("v")||"";
+      if(!id){
+        const parts=url.pathname.split("/").filter(Boolean);
+        if(["embed","shorts","live"].includes(parts[0])){
+          id=parts[1]||"";
         }
       }
     }
-
-    return /^[a-zA-Z0-9_-]{11}$/.test(id) ? id : null;
-  } catch {
-    return null;
-  }
+    return /^[a-zA-Z0-9_-]{11}$/.test(id)?id:null;
+  }catch{return null}
 }
 
-function loadVideo() {
-  let value = input.value.trim();
+function loadVideo(){
+  let value=input.value.trim();
+  if(!value){statusText.textContent="Please paste a video link.";return}
 
-  if(!value) {
-    statusText.textContent = "Please paste a video link.";
-    return;
-  }
-
-  if(!/^https?:\/\//i.test(value)) {
-    value = "https://" + value;
-  }
+  if(!/^https?:\/\//i.test(value))value="https://"+value;
 
   let url;
+  try{url=new URL(value)}catch{
+    statusText.textContent="Invalid URL.";return;
+  }
 
-  try {
-    url = new URL(value);
-  } catch {
-    statusText.textContent = "Invalid URL.";
+  if(!["http:","https:"].includes(url.protocol)){
+    statusText.textContent="Only HTTP and HTTPS links are supported.";
     return;
   }
 
-  if(!["http:","https:"].includes(url.protocol)) {
-    statusText.textContent = "Only HTTP and HTTPS links are supported.";
+  if(url.hostname==="localhost"||
+     url.hostname.endsWith(".localhost")||
+     url.hostname==="127.0.0.1"){
+    statusText.textContent="Local URLs are not supported.";
     return;
   }
 
-  if(url.hostname === "localhost" ||
-     url.hostname.endsWith(".localhost") ||
-     url.hostname === "127.0.0.1" ||
-     url.hostname === "0.0.0.0") {
-    statusText.textContent = "Local URLs are not supported.";
-    return;
-  }
+  const id=getYouTubeID(value);
 
-  const id = getYouTubeID(value);
+  if(id){
+    currentType="youtube";
+    currentURL=value;
+    screen.innerHTML="";
 
-  if(id) {
-    currentType = "youtube";
-    currentURL = value;
-
-    screen.innerHTML = "";
-
-    const frame = document.createElement("iframe");
-    frame.title = "YouTube video player";
-    frame.referrerPolicy = "strict-origin-when-cross-origin";
-    frame.allow =
-      "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
-    frame.allowFullscreen = true;
-    frame.src = "https://www.youtube.com/embed/" + id;
-
+    const frame=document.createElement("iframe");
+    frame.title="YouTube video player";
+    frame.referrerPolicy="strict-origin-when-cross-origin";
+    frame.allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+    frame.allowFullscreen=true;
+    frame.src="https://www.youtube.com/embed/"+id;
     screen.appendChild(frame);
 
-    document.getElementById("engine").textContent = "YOUTUBE PLAYER";
-    document.getElementById("videoType").textContent = "YouTube video";
-    statusText.textContent =
-      "YouTube player loaded. Playback and verification depend on YouTube.";
+    document.getElementById("engine").textContent="YOUTUBE PLAYER";
+    document.getElementById("videoType").textContent="YouTube video";
+
+    const base=location.origin+location.pathname;
+    document.getElementById("shareURL").value=
+      base.replace(/\/?$/,"/")+id;
+
+    statusText.textContent="YouTube player loaded. Playback and verification depend on YouTube.";
   }
-  else if(/\.(mp4|webm)(\?.*)?$/i.test(url.pathname + url.search)) {
-    currentType = "direct";
-    currentURL = url.href;
+  else if(/\.(mp4|webm)$/i.test(url.pathname)){
+    currentType="direct";
+    currentURL=url.href;
+    screen.innerHTML="";
 
-    screen.innerHTML = "";
-
-    const video = document.createElement("video");
-    video.src = url.href;
-    video.controls = true;
-    video.playsInline = true;
-    video.preload = "metadata";
-
+    const video=document.createElement("video");
+    video.src=url.href;
+    video.controls=true;
+    video.playsInline=true;
+    video.preload="metadata";
     screen.appendChild(video);
 
-    document.getElementById("engine").textContent = "HTML5 PLAYER";
-    document.getElementById("videoType").textContent = "Direct video";
-    statusText.textContent = "Direct video loaded. Press play.";
+    document.getElementById("engine").textContent="HTML5 PLAYER";
+    document.getElementById("videoType").textContent="Direct video";
+    document.getElementById("shareURL").value=url.href;
 
-  }
-  else {
-    statusText.textContent =
-      "Unsupported link. Use a YouTube URL or direct MP4/WebM link.";
+    statusText.textContent="Direct video loaded. Press play.";
+  }else{
+    statusText.textContent="Unsupported link. Use YouTube or direct MP4/WebM.";
     return;
   }
 
-  playerCard.style.display = "block";
+  playerCard.style.display="block";
   saveHistory(value);
   playerCard.scrollIntoView({behavior:"smooth"});
 }
 
-function reloadVideo() {
-  if(currentURL) {
-    input.value = currentURL;
-    loadVideo();
+function reloadVideo(){
+  if(currentURL){input.value=currentURL;loadVideo()}
+}
+
+function closeVideo(){
+  screen.innerHTML="";
+  playerCard.style.display="none";
+  currentURL="";
+  statusText.textContent="Player closed.";
+}
+
+function fullscreenVideo(){
+  const element=screen.querySelector("iframe,video");
+  if(element&&element.requestFullscreen)element.requestFullscreen();
+}
+
+async function copyShareURL(){
+  const value=document.getElementById("shareURL").value;
+  if(!value)return;
+  try{
+    await navigator.clipboard.writeText(value);
+    statusText.textContent="Link copied!";
+  }catch{
+    document.getElementById("shareURL").select();
+    statusText.textContent="Select and copy the link.";
   }
 }
 
-function closeVideo() {
-  screen.innerHTML = "";
-  playerCard.style.display = "none";
-  currentURL = "";
-  statusText.textContent = "Player closed.";
-}
-
-function fullscreenVideo() {
-  const element = screen.querySelector("iframe,video");
-  if(element && element.requestFullscreen) {
-    element.requestFullscreen();
-  }
-}
-
-function saveHistory(url) {
-  try {
-    let items = JSON.parse(localStorage.getItem("adzeroHistory") || "[]");
-    items = [url,...items.filter(x => x !== url)].slice(0,5);
+function saveHistory(url){
+  try{
+    let items=JSON.parse(localStorage.getItem("adzeroHistory")||"[]");
+    items=[url,...items.filter(x=>x!==url)].slice(0,5);
     localStorage.setItem("adzeroHistory",JSON.stringify(items));
     renderHistory();
-  } catch {}
+  }catch{}
 }
 
-function renderHistory() {
-  const box = document.getElementById("history");
-
-  try {
-    const items = JSON.parse(localStorage.getItem("adzeroHistory") || "[]");
-
-    if(!items.length) {
-      box.textContent = "No videos played yet.";
-      return;
-    }
-
-    box.innerHTML = "";
-
-    items.forEach(url => {
-      const row = document.createElement("div");
-      row.className = "history-item";
-
-      const label = document.createElement("span");
-      label.textContent = url;
-
-      const btn = document.createElement("button");
-      btn.textContent = "Play";
-      btn.onclick = () => {
-        input.value = url;
-        loadVideo();
-      };
-
+function renderHistory(){
+  const box=document.getElementById("history");
+  try{
+    const items=JSON.parse(localStorage.getItem("adzeroHistory")||"[]");
+    if(!items.length){box.textContent="No videos played yet.";return}
+    box.innerHTML="";
+    items.forEach(url=>{
+      const row=document.createElement("div");
+      row.className="history-item";
+      const label=document.createElement("span");
+      label.textContent=url;
+      const btn=document.createElement("button");
+      btn.textContent="Play";
+      btn.onclick=()=>{input.value=url;loadVideo()};
       row.append(label,btn);
       box.appendChild(row);
     });
-  } catch {
-    box.textContent = "History unavailable.";
-  }
+  }catch{box.textContent="History unavailable."}
 }
 
-input.addEventListener("keydown",e => {
-  if(e.key === "Enter") loadVideo();
+input.addEventListener("keydown",e=>{
+  if(e.key==="Enter")loadVideo();
 });
 
+/* Short URL support: /VIDEO_ID and /?v=VIDEO_ID */
 renderHistory();
-</script>
 
+const params=new URLSearchParams(location.search);
+const pathParts=location.pathname.split("/").filter(Boolean);
+const lastPart=pathParts[pathParts.length-1]||"";
+const sharedVideo=params.get("v")||
+  (/^[a-zA-Z0-9_-]{11}$/.test(lastPart)?lastPart:null);
+
+if(sharedVideo&&/^[a-zA-Z0-9_-]{11}$/.test(sharedVideo)){
+  input.value="https://www.youtube.com/watch?v="+sharedVideo;
+  loadVideo();
+}
+</script>
 </body>
 </html>
