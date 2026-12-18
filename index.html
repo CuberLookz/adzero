@@ -3,127 +3,201 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090b10">
-<title>AdZero - Watch Smarter</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090810">
+<title>AdZero V2 - Premium Video Player</title>
 
 <style>
+:root {
+  --bg:#090810;
+  --panel:#14121e;
+  --border:#29243b;
+  --purple:#9575ff;
+  --text:#f6f3ff;
+  --muted:#9993aa;
+}
 *{box-sizing:border-box}
 body{
- margin:0;
- background:#090b10;
- color:#f5f6fa;
- font-family:Arial,sans-serif;
- min-height:100vh;
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
 }
 header{
- height:70px;
- display:flex;
- align-items:center;
- justify-content:space-between;
- padding:0 6%;
- border-bottom:1px solid #222633;
+  height:70px;
+  padding:0 6%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid var(--border);
+  background:#0d0b15;
 }
-.logo{font-size:25px;font-weight:800;letter-spacing:-1px}
-.logo span{color:#8b79ff}
-.status{font-size:12px;color:#65dba0}
+.logo{
+  font-size:24px;
+  font-weight:800;
+  letter-spacing:-1px;
+}
+.logo span{color:var(--purple)}
+.version{
+  font-size:11px;
+  color:#b9a8ff;
+  background:#211a38;
+  padding:7px 11px;
+  border-radius:20px;
+}
 main{
- max-width:900px;
- margin:65px auto;
- padding:20px;
- text-align:center;
+  max-width:1050px;
+  margin:48px auto;
+  padding:0 18px;
 }
-.tag{
- color:#a99aff;
- font-size:12px;
- letter-spacing:3px;
- font-weight:bold;
+.hero{text-align:center;margin-bottom:35px}
+.eyebrow{
+  color:var(--purple);
+  font-size:11px;
+  letter-spacing:3px;
+  font-weight:bold;
 }
-h1{font-size:clamp(35px,7vw,58px);margin:18px 0 12px}
-h1 span{color:#9482ff}
-.sub{color:#9299aa;line-height:1.7}
-.search{
- display:flex;
- gap:10px;
- margin:35px auto 15px;
- max-width:700px;
- background:#151925;
- border:1px solid #34394c;
- padding:9px;
- border-radius:14px;
+h1{
+  font-size:clamp(34px,7vw,55px);
+  margin:17px 0 10px;
 }
-.search input{
- flex:1;
- min-width:0;
- border:0;
- outline:0;
- color:white;
- background:transparent;
- padding:12px;
- font-size:15px;
+h1 span{color:var(--purple)}
+.subtitle{color:var(--muted);line-height:1.7}
+.input-card,.player-card,.history-card{
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:17px;
+  padding:20px;
+  margin-bottom:20px;
 }
+.input-label{
+  color:var(--muted);
+  font-size:11px;
+  letter-spacing:1.5px;
+  font-weight:bold;
+}
+.input-row{
+  display:flex;
+  gap:10px;
+  margin-top:12px;
+}
+input{
+  flex:1;
+  min-width:0;
+  background:#0b0913;
+  color:white;
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:15px;
+  outline:none;
+  font-size:14px;
+}
+input:focus{border-color:var(--purple)}
 button{
- border:0;
- border-radius:9px;
- padding:13px 23px;
- background:#8975ff;
- color:white;
- font-weight:bold;
- cursor:pointer;
+  border:0;
+  border-radius:10px;
+  background:var(--purple);
+  color:white;
+  padding:14px 20px;
+  font-weight:bold;
+  cursor:pointer;
 }
-button:hover{background:#a092ff}
-.message{color:#858da0;font-size:12px;min-height:20px}
-.player{
- display:none;
- margin:30px auto;
- background:#151925;
- padding:12px;
- border:1px solid #292f40;
- border-radius:16px;
+button:hover{filter:brightness(1.15)}
+.secondary{
+  background:#29243a;
+  border:1px solid #39304f;
 }
-.video{
- position:relative;
- width:100%;
- aspect-ratio:16/9;
- background:#050608;
- border-radius:10px;
- overflow:hidden;
+.status{
+  font-size:12px;
+  color:var(--muted);
+  margin-top:12px;
+  min-height:16px;
 }
-iframe{width:100%;height:100%;border:0}
-.player-info{
- display:flex;
- justify-content:space-between;
- align-items:center;
- padding:12px 3px 2px;
- font-size:13px;
- color:#aeb4c4;
+.player-card{display:none}
+.player-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:15px;
+  font-size:13px;
 }
+.engine{color:#b9a8ff;font-size:11px}
+.screen{
+  width:100%;
+  aspect-ratio:16/9;
+  background:#05040a;
+  border-radius:12px;
+  overflow:hidden;
+  position:relative;
+}
+.screen iframe,.screen video{
+  width:100%;
+  height:100%;
+  border:0;
+  display:block;
+  background:#000;
+}
+.player-bottom{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-top:14px;
+  color:var(--muted);
+  font-size:12px;
+}
+.player-actions{
+  display:flex;
+  gap:9px;
+  margin-top:15px;
+}
+.player-actions button{flex:1}
 .features{
- display:grid;
- grid-template-columns:repeat(3,1fr);
- gap:12px;
- margin-top:55px;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:13px;
+  margin-top:28px;
 }
 .feature{
- background:#121621;
- border:1px solid #252b3a;
- border-radius:13px;
- padding:20px 10px;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:13px;
+  padding:19px;
 }
-.feature b{display:block;margin:8px 0}
-.feature small{color:#858da0;line-height:1.5}
+.feature-icon{font-size:23px}
+.feature h3{font-size:14px}
+.feature p{
+  font-size:12px;
+  color:var(--muted);
+  line-height:1.6;
+}
+.history-card h3{font-size:15px}
+.history-item{
+  padding:12px 0;
+  border-top:1px solid var(--border);
+  font-size:12px;
+  color:var(--muted);
+  overflow-wrap:anywhere;
+}
+.history-item button{
+  float:right;
+  padding:6px 10px;
+  font-size:11px;
+}
 footer{
- text-align:center;
- color:#626a7c;
- font-size:12px;
- padding:35px 15px;
+  text-align:center;
+  padding:35px 15px;
+  color:var(--muted);
+  font-size:11px;
 }
-@media(max-width:550px){
- main{margin:35px auto}
- .search{flex-direction:column}
- .search button{width:100%}
- .features{grid-template-columns:1fr}
- header{padding:0 5%}
+@media(max-width:600px){
+  header{padding:0 16px}
+  .logo{font-size:20px}
+  main{margin:32px auto}
+  .input-row{flex-direction:column}
+  .input-row button{width:100%}
+  .features{grid-template-columns:1fr}
+  .player-actions{flex-direction:column}
 }
 </style>
 </head>
@@ -131,129 +205,282 @@ footer{
 <body>
 
 <header>
- <div class="logo">Ad<span>Zero</span></div>
- <div class="status">● Privacy focused</div>
+  <div class="logo">Ad<span>Zero</span></div>
+  <div class="version">VERSION 2.0</div>
 </header>
 
 <main>
- <div class="tag">YOUR VIDEO SPACE</div>
 
- <h1>Watch Without <span>Distractions.</span></h1>
+<section class="hero">
+  <div class="eyebrow">PREMIUM VIDEO EXPERIENCE</div>
+  <h1>Play Without <span>Limits.</span></h1>
+  <p class="subtitle">
+    One player. Multiple video formats.
+    Your video space, redesigned.
+  </p>
+</section>
 
- <p class="sub">
- Paste a YouTube video link and watch it inside AdZero.
- </p>
-
- <div class="search">
-  <input id="url" type="text"
-   placeholder="Paste YouTube video URL here..."
-   autocomplete="off">
-  <button onclick="playVideo()">▶ Play Video</button>
- </div>
-
- <div class="message" id="message">
- Supports YouTube video links and Shorts.
- </div>
-
- <section class="player" id="player">
-  <div class="video">
-   <iframe id="frame"
-    title="AdZero Video Player"
-    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-    allowfullscreen>
-   </iframe>
+<section class="input-card">
+  <div class="input-label">PASTE YOUR VIDEO LINK</div>
+  <div class="input-row">
+    <input id="videoURL"
+      type="url"
+      placeholder="YouTube or direct MP4/WebM URL">
+    <button onclick="loadVideo()">▶ Play Video</button>
   </div>
-  <div class="player-info">
-   <span>AdZero Player</span>
-   <span>Video playback</span>
+  <div class="status" id="status">
+    Supports YouTube links and direct MP4/WebM URLs.
   </div>
- </section>
+</section>
 
- <div class="features">
+<section class="player-card" id="playerCard">
+  <div class="player-top">
+    <strong>NOW PLAYING</strong>
+    <span class="engine" id="engine">PLAYER READY</span>
+  </div>
+
+  <div class="screen" id="screen">
+  </div>
+
+  <div class="player-bottom">
+    <span id="videoType">Video player</span>
+    <span>AdZero V2</span>
+  </div>
+
+  <div class="player-actions">
+    <button class="secondary" onclick="reloadVideo()">↻ Reload</button>
+    <button class="secondary" onclick="fullscreenVideo()">⛶ Fullscreen</button>
+    <button class="secondary" onclick="closeVideo()">✕ Close</button>
+  </div>
+</section>
+
+<section class="features">
   <div class="feature">
-   <div>🛡️</div>
-   <b>Privacy First</b>
-   <small>Designed with privacy in mind.</small>
+    <div class="feature-icon">▶️</div>
+    <h3>Hybrid Player</h3>
+    <p>YouTube embed and direct video playback.</p>
   </div>
   <div class="feature">
-   <div>▶️</div>
-   <b>Easy Playback</b>
-   <small>Paste a link and play.</small>
+    <div class="feature-icon">⚡</div>
+    <h3>Fast Interface</h3>
+    <p>Lightweight and responsive design.</p>
   </div>
   <div class="feature">
-   <div>📱</div>
-   <b>Every Screen</b>
-   <small>Mobile and desktop support.</small>
+    <div class="feature-icon">🔒</div>
+    <h3>Privacy Focus</h3>
+    <p>Minimal interface and no unnecessary account collection.</p>
   </div>
- </div>
+</section>
+
+<section class="history-card">
+  <h3>Recently Played</h3>
+  <div id="history">
+    <div class="history-item">No videos played yet.</div>
+  </div>
+</section>
+
 </main>
 
 <footer>
- AdZero · Independent video player interface
+  AdZero V2 · Premium Video Player
 </footer>
 
 <script>
-function playVideo(){
- const input=document.getElementById("url").value.trim();
- const message=document.getElementById("message");
- const player=document.getElementById("player");
- const frame=document.getElementById("frame");
+let currentURL = "";
+let currentType = "";
 
- if(!input){
-  message.textContent="Please paste a YouTube link.";
-  return;
- }
+const input = document.getElementById("videoURL");
+const screen = document.getElementById("screen");
+const playerCard = document.getElementById("playerCard");
+const statusText = document.getElementById("status");
 
- try{
-  const parsed=new URL(
-   input.startsWith("http")?input:"https://"+input
-  );
+function getYouTubeID(value) {
+  try {
+    const url = new URL(value);
+    const host = url.hostname.toLowerCase();
+    let id = "";
 
-  let id="";
-
-  if(parsed.hostname==="youtu.be" ||
-     parsed.hostname.endsWith(".youtu.be")){
-    id=parsed.pathname.split("/").filter(Boolean)[0];
-  }
-  else if(
-   parsed.hostname==="youtube.com" ||
-   parsed.hostname.endsWith(".youtube.com") ||
-   parsed.hostname==="youtube-nocookie.com" ||
-   parsed.hostname.endsWith(".youtube-nocookie.com")
-  ){
-    id=parsed.searchParams.get("v") || "";
-
-    if(!id){
-     const parts=parsed.pathname.split("/").filter(Boolean);
-     if(["embed","shorts","live"].includes(parts[0])){
-      id=parts[1] || "";
-     }
+    if(host === "youtu.be") {
+      id = url.pathname.split("/").filter(Boolean)[0] || "";
     }
+    else if(
+      host === "youtube.com" ||
+      host.endsWith(".youtube.com")
+    ) {
+      id = url.searchParams.get("v") || "";
+
+      if(!id) {
+        const parts = url.pathname.split("/").filter(Boolean);
+        if(["embed","shorts","live"].includes(parts[0])) {
+          id = parts[1] || "";
+        }
+      }
+    }
+
+    return /^[a-zA-Z0-9_-]{11}$/.test(id) ? id : null;
+  } catch {
+    return null;
   }
-
-  if(!/^[a-zA-Z0-9_-]{11}$/.test(id)){
-   throw new Error("Invalid video ID");
-  }
-
-  frame.referrerPolicy = "strict-origin-when-cross-origin";
-  
-  frame.src = "https://www.youtube.com/embed/" + id;
-  player.style.display="block";
-  message.textContent="Video loaded. Press play to start.";
-  player.scrollIntoView({behavior:"smooth",block:"start"});
-
- }catch(e){
-  frame.src="";
-  player.style.display="none";
-  message.textContent="Invalid YouTube link. Please check the URL.";
- }
 }
 
-document.getElementById("url").addEventListener("keydown",function(e){
- if(e.key==="Enter")playVideo();
+function loadVideo() {
+  let value = input.value.trim();
+
+  if(!value) {
+    statusText.textContent = "Please paste a video link.";
+    return;
+  }
+
+  if(!/^https?:\/\//i.test(value)) {
+    value = "https://" + value;
+  }
+
+  let url;
+
+  try {
+    url = new URL(value);
+  } catch {
+    statusText.textContent = "Invalid URL.";
+    return;
+  }
+
+  if(!["http:","https:"].includes(url.protocol)) {
+    statusText.textContent = "Only HTTP and HTTPS links are supported.";
+    return;
+  }
+
+  if(url.hostname === "localhost" ||
+     url.hostname.endsWith(".localhost") ||
+     url.hostname === "127.0.0.1" ||
+     url.hostname === "0.0.0.0") {
+    statusText.textContent = "Local URLs are not supported.";
+    return;
+  }
+
+  const id = getYouTubeID(value);
+
+  if(id) {
+    currentType = "youtube";
+    currentURL = value;
+
+    screen.innerHTML = "";
+
+    const frame = document.createElement("iframe");
+    frame.title = "YouTube video player";
+    frame.referrerPolicy = "strict-origin-when-cross-origin";
+    frame.allow =
+      "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+    frame.allowFullscreen = true;
+    frame.src = "https://www.youtube.com/embed/" + id;
+
+    screen.appendChild(frame);
+
+    document.getElementById("engine").textContent = "YOUTUBE PLAYER";
+    document.getElementById("videoType").textContent = "YouTube video";
+    statusText.textContent =
+      "YouTube player loaded. Playback and verification depend on YouTube.";
+  }
+  else if(/\.(mp4|webm)(\?.*)?$/i.test(url.pathname + url.search)) {
+    currentType = "direct";
+    currentURL = url.href;
+
+    screen.innerHTML = "";
+
+    const video = document.createElement("video");
+    video.src = url.href;
+    video.controls = true;
+    video.playsInline = true;
+    video.preload = "metadata";
+
+    screen.appendChild(video);
+
+    document.getElementById("engine").textContent = "HTML5 PLAYER";
+    document.getElementById("videoType").textContent = "Direct video";
+    statusText.textContent = "Direct video loaded. Press play.";
+
+  }
+  else {
+    statusText.textContent =
+      "Unsupported link. Use a YouTube URL or direct MP4/WebM link.";
+    return;
+  }
+
+  playerCard.style.display = "block";
+  saveHistory(value);
+  playerCard.scrollIntoView({behavior:"smooth"});
+}
+
+function reloadVideo() {
+  if(currentURL) {
+    input.value = currentURL;
+    loadVideo();
+  }
+}
+
+function closeVideo() {
+  screen.innerHTML = "";
+  playerCard.style.display = "none";
+  currentURL = "";
+  statusText.textContent = "Player closed.";
+}
+
+function fullscreenVideo() {
+  const element = screen.querySelector("iframe,video");
+  if(element && element.requestFullscreen) {
+    element.requestFullscreen();
+  }
+}
+
+function saveHistory(url) {
+  try {
+    let items = JSON.parse(localStorage.getItem("adzeroHistory") || "[]");
+    items = [url,...items.filter(x => x !== url)].slice(0,5);
+    localStorage.setItem("adzeroHistory",JSON.stringify(items));
+    renderHistory();
+  } catch {}
+}
+
+function renderHistory() {
+  const box = document.getElementById("history");
+
+  try {
+    const items = JSON.parse(localStorage.getItem("adzeroHistory") || "[]");
+
+    if(!items.length) {
+      box.textContent = "No videos played yet.";
+      return;
+    }
+
+    box.innerHTML = "";
+
+    items.forEach(url => {
+      const row = document.createElement("div");
+      row.className = "history-item";
+
+      const label = document.createElement("span");
+      label.textContent = url;
+
+      const btn = document.createElement("button");
+      btn.textContent = "Play";
+      btn.onclick = () => {
+        input.value = url;
+        loadVideo();
+      };
+
+      row.append(label,btn);
+      box.appendChild(row);
+    });
+  } catch {
+    box.textContent = "History unavailable.";
+  }
+}
+
+input.addEventListener("keydown",e => {
+  if(e.key === "Enter") loadVideo();
 });
+
+renderHistory();
 </script>
 
 </body>
 </html>
-
