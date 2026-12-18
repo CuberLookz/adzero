@@ -1,0 +1,38 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AdZero Redirect</title>
+<style>
+body{
+  background:#090810;
+  color:white;
+  font-family:Arial,sans-serif;
+  display:grid;
+  place-items:center;
+  min-height:100vh;
+  margin:0;
+}
+p{color:#aaa}
+</style>
+</head>
+<body>
+<div>
+  <h2>AdZero <span style="color:#9575ff">V2</span></h2>
+  <p id="status">Opening video...</p>
+</div>
+<script>
+const path = location.pathname.replace(/\/+$/, "");
+const id = path.split("/").pop();
+
+if (/^[a-zA-Z0-9_-]{11}$/.test(id)) {
+  sessionStorage.setItem("adzeroVideoID", id);
+  location.replace("/adzero/?v=" + encodeURIComponent(id));
+} else {
+  location.replace("/adzero/");
+}
+</script>
+</body>
+</html>
