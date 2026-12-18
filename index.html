@@ -235,7 +235,9 @@ function playVideo(){
    throw new Error("Invalid video ID");
   }
 
-  frame.src="https://www.youtube-nocookie.com/embed/"+id;
+  frame.referrerPolicy = "strict-origin-when-cross-origin";
+  
+  frame.src = "https://www.youtube.com/embed/" + id;
   player.style.display="block";
   message.textContent="Video loaded. Press play to start.";
   player.scrollIntoView({behavior:"smooth",block:"start"});
